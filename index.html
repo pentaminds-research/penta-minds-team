@@ -194,75 +194,83 @@
 
   </div>
 </section>
-  <section class="section" id="departments" style="background:white">
-        <div class="container">
-          <div class="reveal">
-            <h2 class="section-title">The Divisions We Operate</h2>
-            <span class="orange-rule" id="or">
-            </span>
-          </div>
-          <div class="cards-3">
-            <article class="info-card reveal" style="padding: 20px;">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M10 2v6l-5.5 9.5A3 3 0 0 0 7.1 22h9.8a3 3 0 0 0 2.6-4.5L14 8V2"/>
-                  <path d="M8 2h8M7 16h10"/>
-                </svg>
-              </span>
-              <h3>Research Division</h3>
-              <p>Leads Penta Minds’ research activities, including research design, field studies, data work, analysis, documentation, and scholarly outcomes. </p>
-            </article>
-            <article class="info-card reveal" style="padding: 20px;">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="6" cy="6" r="3"/>
-                  <circle cx="18" cy="6" r="3"/>
-                  <circle cx="12" cy="18" r="3"/>
-                  <path d="M8.6 7.5h6.8M7.4 8.7l3.2 6.6M16.6 8.7l-3.2 6.6"/>
-                </svg>
-              </span>
-              <h3>Outreach Division</h3>
-              <p>Builds and maintains relationships with institutions, communities, and external partners while coordinating outreach, field engagement, and research participation. </p>
-            </article>
-            <article class="info-card reveal" style="padding: 20px;">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M10 6V5a2 2 0 0 1 4 0v1"/>
-                  <rect x="3" y="6" width="18" height="14" rx="2"/>
-                  <path d="M3 12h18M12 12v3"/>
-                </svg>
-              </span>
-              <h3>Advisory Committee</h3>
-              <p>Provides strategic, academic, and domain-level guidance to support research quality, institutional development, and long-term direction. </p>
-            </article>
-            <article class="info-card reveal" id="re">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="6" cy="6" r="3"/>
-                  <circle cx="18" cy="6" r="3"/>
-                  <circle cx="12" cy="18" r="3"/>
-                  <path d="M8.6 7.5h6.8M7.4 8.7l3.2 6.6M16.6 8.7l-3.2 6.6"/>
-                </svg>
-              </span>
-              <h3>Security Operations</h3>
-              <p>Supports the security, privacy, and operational resilience of Penta Minds’ digital infrastructure, information, systems, and organisational processes. </p>
-            </article>
-            <article class="info-card reveal" id="re">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="6" cy="6" r="3"/>
-                  <circle cx="18" cy="6" r="3"/>
-                  <circle cx="12" cy="18" r="3"/>
-                  <path d="M8.6 7.5h6.8M7.4 8.7l3.2 6.6M16.6 8.7l-3.2 6.6"/>
-                </svg>
-              </span>
-              <h3>Digital Operations</h3>
-              <p>Manages the digital infrastructure and platforms that support Penta Minds, including websites, digital systems, communications platforms, and online operations. </p>
-            </article>
-          </div>
-        </div>
-      </section>
+      
+  <section class="section" id="departments" style="background:white" aria-labelledby="pm-divisions-title">
+    <div class="container">
+      <div class="reveal pm-divisions-head">
+        <h2 class="section-title" id="pm-divisions-title">The Divisions We Operate</h2>
+        <span class="orange-rule" id="or" aria-hidden="true"></span>
+        <p class="subtitle">Four core divisions carry the Council’s work, from setting direction to delivering research, reaching the public and keeping the platform running.</p>
+      </div>
 
+      <ul class="pm-divisions-grid">
+        <li class="pm-division-card reveal" id="strategy-division">
+          <div class="pm-division-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+          </div>
+          <h3>Strategy Division</h3>
+          <p class="pm-division-tagline">Sets the Council’s direction, priorities and governance.</p>
+          <p class="pm-division-desc">The Strategy Division guides the long-term direction of Penta Minds. It defines research priorities, shapes institutional policy and oversees partnerships, so the Council’s work stays focused, accountable and aligned with its mission.</p>
+          <p class="pm-division-resp-title">Responsibilities</p>
+          <ul class="pm-division-resp">
+            <li>Research priorities and long-term planning</li>
+            <li>Governance, policy and brand standards</li>
+            <li>Partnership and collaboration strategy</li>
+            <li>Coordination with the Board</li>
+          </ul>
+        </li>
+
+        <li class="pm-division-card reveal" id="research-division">
+          <div class="pm-division-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3M7.5 15h9"/></svg>
+          </div>
+          <h3>Research Division</h3>
+          <p class="pm-division-tagline">Conducts evidence-based research into AI and emerging technologies.</p>
+          <p class="pm-division-desc">The Research Division carries out the Council’s research programmes, from study design through to publication. Its work includes flagship projects such as AI as the Hidden Curriculum, field studies and surveys, all grounded in rigorous methodology and research integrity.</p>
+          <p class="pm-division-resp-title">Responsibilities</p>
+          <ul class="pm-division-resp">
+            <li>Research projects, surveys and field studies</li>
+            <li>Methodology, data collection and analysis</li>
+            <li>Datasets, reports and publications</li>
+            <li>Mentoring student and emerging researchers</li>
+          </ul>
+        </li>
+
+        <li class="pm-division-card reveal" id="outreach-division">
+          <div class="pm-division-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
+          </div>
+          <h3>Outreach Division</h3>
+          <p class="pm-division-tagline">Makes AI research understandable, accessible and useful.</p>
+          <p class="pm-division-desc">The Outreach Division connects the Council’s research with the people it serves. It develops AI literacy resources, including the Ground-Up AI Literacy Toolkit, communicates findings clearly and builds relationships with institutions, educators and the wider community.</p>
+          <p class="pm-division-resp-title">Responsibilities</p>
+          <ul class="pm-division-resp">
+            <li>AI literacy toolkit and educational resources</li>
+            <li>Research communication and public engagement</li>
+            <li>Institutional, academic and community relations</li>
+            <li>Survey participation and awareness campaigns</li>
+          </ul>
+        </li>
+
+        <li class="pm-division-card reveal" id="infrastructure-division">
+          <div class="pm-division-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>
+          </div>
+          <h3>Infrastructure Division</h3>
+          <p class="pm-division-tagline">Builds and maintains the Council’s digital and operational foundations.</p>
+          <p class="pm-division-desc">The Infrastructure Division maintains the systems that support the Council’s work, including its websites, data, security and design assets. It keeps the platform reliable, secure and consistent across every Penta Minds site.</p>
+          <p class="pm-division-resp-title">Responsibilities</p>
+          <ul class="pm-division-resp">
+            <li>Websites, hosting and platform maintenance</li>
+            <li>Security, data protection and access control</li>
+            <li>Design systems, logos and brand asset deployment</li>
+            <li>Internal tools, documentation and records</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+      
   <!-- ═══════════════════════════════════════════════════════════
        FOUNDATIONAL TEAM
        Members with team_type === "foundational" render here.
