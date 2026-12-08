@@ -908,7 +908,7 @@ function redirectTo(url,label){
               // If team_type is absent, no badge is shown (safe fallback).
               const teamTypeBadgeHtml = member.team_type
           ? `<span class="team-type-badge ${escapeHtml(member.team_type)}">${
-               member.team_type === "team"        ? "Core Member"
+               member.team_type === "team"        
               : escapeHtml(member.team_type)       // future team_type values
             }</span>`
           : "";
