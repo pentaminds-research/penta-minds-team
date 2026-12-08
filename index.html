@@ -360,7 +360,7 @@
 
   <!-- ═══════════════════════════════════════════════════════════
        CORE TEAM
-       Members with team_type === "core" (or no team_type) render here.
+       Members with team_type === "team" (or no team_type) render here.
        Dynamic section — subject to future additions and changes.
        Container: #team-grid-container  ← ID preserved from original
        ═══════════════════════════════════════════════════════════ -->
@@ -374,7 +374,7 @@
         as an independent research initiative.
       </p>
       <div class="team-grid" id="team-grid-container" aria-label="Core team members">
-        <!-- Populated dynamically — members with team_type "core"
+        <!-- Populated dynamically — members with team_type "team"
              from GET /api/team-members -->
       </div>
     </div>
@@ -908,7 +908,7 @@ function redirectTo(url,label){
               // If team_type is absent, no badge is shown (safe fallback).
               const teamTypeBadgeHtml = member.team_type
           ? `<span class="team-type-badge ${escapeHtml(member.team_type)}">${
-               member.team_type === "team"        
+               member.team_type === "team"     ? "Core Member"   
               : escapeHtml(member.team_type)       // future team_type values
             }</span>`
           : "";
