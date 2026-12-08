@@ -366,7 +366,6 @@
        ═══════════════════════════════════════════════════════════ -->
   <section class="section" id="core-team" style="background:var(--light)">
     <div class="container text-center">
-      <!-- <span class="team-section-eyebrow core-eyebrow reveal">Current · Active</span> -->
       <h2 class="section-title reveal">Our Operational Team</h2>
       <span class="orange-rule reveal" style="margin-left:auto;margin-right:auto;">
           </span>
@@ -987,10 +986,8 @@ const loadTeamMembers = async () => {
             const associates   = members.filter((m) => m.is_associate);
         
     const nonAssoc     = members.filter((m) => !m.is_associate);
-        
-    const foundational = nonAssoc.filter((m) => m.team_type === "foundational");
-        
-    const core         = nonAssoc.filter((m) => m.team_type === "core");
+                
+    const core         = nonAssoc.filter((m) => m.team_type === "team");
         
 
     // ── Step 2: Render foundational members ───────────────────────────
