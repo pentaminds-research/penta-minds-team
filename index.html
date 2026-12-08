@@ -910,7 +910,7 @@ function redirectTo(url,label){
               const teamTypeBadgeHtml = member.team_type
           ? `<span class="team-type-badge ${escapeHtml(member.team_type)}">${
               member.team_type === "foundational" ? "Founding Member"
-              : member.team_type === "core"        ? "Core Member"
+              : member.team_type === "team"        ? "Core Member"
               : escapeHtml(member.team_type)       // future team_type values
             }</span>`
           : "";
