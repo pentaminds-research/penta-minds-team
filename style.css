@@ -933,8 +933,8 @@
 #le{
   position: relative;
   align-items: center;
-  left: 80px;
-  width: 630px;
+  right: 120px;
+  width: 1000px;
   display: inline;
 
 }
@@ -943,8 +943,8 @@
 {
   grid-column: span 2;
   position: relative;
-  right: 220px;
-  width: 300px;
+  right: 419px;
+  width: 320px;
   display: inline;
   margin-left: 300px;
 }
@@ -953,11 +953,22 @@
 {
    grid-column: span 2;
   position: relative;
-  left: 108px; 
-  width: 300px;
+  right: 71px; 
+  width: 320px;
   display: inline;
   margin-left: 300px;
   bottom: 317px;
+}
+
+#v{
+     grid-column: span 2;
+  position: relative;
+  left:280px; 
+  bottom:633px;
+  width: 300px;
+  display: inline;
+  margin-left: 300px;
+  /* bottom: 317px; */
 }
 
 #re
@@ -1504,7 +1515,7 @@
     transform: none;
   }
 }
-```[cite: 1, 2, 3]
+/* ```[cite: 1, 2, 3] */
 
 /* =========================================================
    ALIGNMENT VARIANTS
