@@ -469,6 +469,20 @@
           height:28px;
           width:28px
         }
+        #box{
+          position: relative;
+          top: -250px;
+          height: 228px;
+          width: 42%;
+          left: 30%;
+        }
+        #box1{
+          position: relative;
+         top: -501px;
+         left: 45%;
+         width: 85%;
+      
+        }
         .badge {
           border:1px solid rgba(232,119,34,.42);
           border-radius:999px;
@@ -484,6 +498,10 @@
         }
         .dark-section .subtitle,.contact-section .subtitle {
           color:rgba(255,255,255,.72)
+        }
+        #boxs{
+          position: relative;
+          left: 55%;
         }
         .scope-card {
           background:rgba(255,255,255,.08);
