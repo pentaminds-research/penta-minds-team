@@ -866,6 +866,7 @@ function redirectTo(url,label){
         el.className = "team-card reveal";
         el.dataset.memberId = member.member_slug;
 
+        /*
         // ── Team-type identity badge ──────────────────────────────────
         // Renders "Founding Member" (muted navy) or "Core Member" (orange
               // pulse dot) based on the team_type field returned by the API.
@@ -876,7 +877,7 @@ function redirectTo(url,label){
               : escapeHtml(member.team_type)       // future team_type values
             }</span>`
           : "";
-      
+      */
 
         el.innerHTML = `
   ${avatarInner}
@@ -943,7 +944,7 @@ const loadTeamMembers = async () => {
 
     const members = Array.isArray(payload.data) ? payload.data : [];
         
-
+/*
     // ── Step 1: Partition members ─────────────────────────────────────
             // Associates are rendered separately regardless of their team_type.
             // Non-associates are split by team_type; absence defaults to "core".
@@ -951,8 +952,16 @@ const loadTeamMembers = async () => {
         
     const nonAssoc     = members.filter((m) => !m.is_associate);
                 
-    const core         = nonAssoc.filter((m) => "team_type"  === "team");
-        
+    const core         = nonAssoc.filter((m) => m.team_type  === "team");
+*/
+
+    const associates   = members.filter((m) => Boolean(m.is_associate));
+const nonAssoc     = members.filter((m) => !Boolean(m.is_associate));
+const core         = nonAssoc.filter((m) => {
+  const normalizedType = (m.team_type ?? "").trim();
+  return normalizedType === "" || normalizedType === "team" || normalizedType === "core";
+});
+
 
     /*
     // ── Step 2: Render foundational members ───────────────────────────
@@ -978,6 +987,7 @@ const loadTeamMembers = async () => {
           
     
         }
+        
         */
         
     // ── Step 3: Render core members ─────────────────────────────────── 
