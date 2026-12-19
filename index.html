@@ -951,7 +951,7 @@ const loadTeamMembers = async () => {
         
     const nonAssoc     = members.filter((m) => !m.is_associate);
                 
-    const core         = nonAssoc.filter((m) => m.team_type === "team");
+    const core         = nonAssoc.filter((m.team_type ?? "team") === "team");
         
 
     // ── Step 2: Render foundational members ───────────────────────────
