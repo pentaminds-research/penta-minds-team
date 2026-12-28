@@ -908,155 +908,79 @@ function redirectTo(url,label){
     ;
     
 
-const loadTeamMembers = async () => {
-      
-  const foundationalGrid = document.getElementById("foundational-team-container");
-      
-  const coreGrid         = document.getElementById("team-grid-container");
-      
-  const associatesGrid   = document.getElementById("associates-container");
-      
 
-  // coreGrid must exist; if not, the page structure is broken
-       // if (!coreGrid) return;
-      
+    const loadTeamMembers = async () => {
+      const grid = document.getElementById("team-grid-container");
 
-  // Error message template — reused across all containers on failure
-        const errMsg = '<p style="color:var(--muted);font-size:.9rem;grid-column:1/-1;'
-    + 'text-align:center;padding:32px 0;">Team data temporarily unavailable. Please refresh.</p>';
-      
+      if (!grid) return;
 
-  try {
-        
-    const res = await fetch(
-  `${API_BASE}/team-members?t=${Date.now()}`,
-  {
-          
-    cache: "no-store"
-  
-        }
-        
-);
-            const payload = await res.json();
-        
-    if (!res.ok || !payload.success) throw new Error(payload.error || `API ${res.status}`);
-        
-
-    const members = Array.isArray(payload.data) ? payload.data : [];
-        
-/*
-    // ── Step 1: Partition members ─────────────────────────────────────
-            // Associates are rendered separately regardless of their team_type.
-            // Non-associates are split by team_type; absence defaults to "core".
-            const associates   = members.filter((m) => m.is_associate);
-        
-    const nonAssoc     = members.filter((m) => !m.is_associate);
-                
-    const core         = nonAssoc.filter((m) => m.team_type  === "team");
-*/
-
-    const associates   = members.filter((m) => Boolean(m.is_associate));
-const nonAssoc     = members.filter((m) => !Boolean(m.is_associate));
-const core         = nonAssoc.filter((m) => {
-  const normalizedType = (m.team_type ?? "").trim();
-  return normalizedType === "" || normalizedType === "team" || normalizedType === "core";
-});
-
-
-    /*
-    // ── Step 2: Render foundational members ───────────────────────────
-            if (foundationalGrid) {
-          
-      foundationalGrid.innerHTML = "";
-          
-      if (foundational.length > 0) {
-            
-        foundational.forEach((m) => foundationalGrid.appendChild(buildTeamCard(m)));
-            
-      
+      try {
+        const res = await fetch(
+          `${API_BASE}/team-members?t=${Date.now()}`,
+          {
+            cache: "no-store"
           }
-           else {
-            
-        foundationalGrid.innerHTML =
-          '<p style="color:var(--muted);font-size:.9rem;grid-column:1/-1;'
-          + 'text-align:center;padding:32px 0;opacity:.65;">'
-          + 'Founding team members will appear here.</p>';
-            
-      
-          }
-          
-    
-        }
-        
-        */
-        
-    // ── Step 3: Render core members ─────────────────────────────────── 
-            coreGrid.innerHTML = "";
-        
-    if (core.length > 0) {
-          
-      core.forEach((m) => coreGrid.appendChild(buildTeamCard(m)));
-          
-    
-        }
-         else {
-          
-      coreGrid.innerHTML =
-        '<p style="color:var(--muted);font-size:.9rem;grid-column:1/-1;'
-        + 'text-align:center;padding:32px 0;opacity:.65;">'
-        + 'Core team members will appear here.</p>';
-          
-    
-        }
-        
+        );
 
-    // ── Step 4: Render associates ─────────────────────────────────────
-            if (associatesGrid) {
-          
-      associatesGrid.innerHTML = "";
-          
-      associates.forEach((m) => associatesGrid.appendChild(buildTeamCard(m)));
-          
-      associatesGrid.classList.add("associate-row");
-          
-    
+        const rawBody = await res.text();
+        let payload = null;
+        try {
+          payload = rawBody ? JSON.parse(rawBody) : null;
+        } catch {
+          payload = null;
         }
-        
 
-    // ── Step 5: Re-register reveal observer on all new cards ──────────
-            if (typeof revealObserver !== "undefined") {
-          
-      document.querySelectorAll(".reveal:not(.visible)").forEach((el) =>
-        revealObserver.observe(el)
-      );
-          
-    
+        if (!res.ok || !payload || !payload.success) {
+          throw new Error(extractApiErrorMessage(payload, res.status));
         }
-        
-  
+
+        const members = Array.isArray(payload.data)
+          ? payload.data
+          : [];
+
+        grid.innerHTML = "";
+
+        // Main website:
+        // Show the unified core team only.
+        // Associates are intentionally excluded.
+        const teamMembers = members.filter((m) => m.team_type === "team");
+
+        if (teamMembers.length === 0) {
+          grid.innerHTML =
+            '<p style="color:var(--muted);font-size:.9rem;' +
+            'grid-column:1/-1;text-align:center;padding:32px 0;">' +
+            'Team profiles are being updated.' +
+            '</p>';
+          return;
+        }
+
+        teamMembers.forEach((m) => grid.appendChild(buildTeamCard(m)));
+
+        if (typeof revealObserver !== "undefined") {
+          document
+            .querySelectorAll(".reveal:not(.visible)")
+            .forEach((el) => {
+              revealObserver.observe(el);
+            });
+        }
+
+      } catch (err) {
+        console.error("[loadTeamMembers]", err);
+
+        grid.innerHTML =
+          '<p style="color:var(--muted);font-size:.9rem;' +
+          'grid-column:1/-1;text-align:center;padding:32px 0;">' +
+          'Team data temporarily unavailable. Please refresh the page.' +
+          '</p>';
       }
-       catch (err) {
-        
-    console.error("[loadTeamMembers]", err);
-        
-    if (foundationalGrid) foundationalGrid.innerHTML = errMsg;
-        
-    coreGrid.innerHTML = errMsg;
-        
-  
-      }
-      
-    }
-    ;
+    };
     
-
     window.addEventListener("DOMContentLoaded", () => {
-      
-  loadTeamMembers();
-      
-    }
-    );
-    
+      // Team members load directly from the API — no admin gate.
+      // Photos and member data update in the DB via the admin backend;
+      // changes appear here automatically on next page load or refresh.
+      loadTeamMembers();
+    });    
 
 
 </script>
