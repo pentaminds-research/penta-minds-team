@@ -74,7 +74,7 @@
             <a class="nav-link" href="#leadership">Our Backbone</a>
           </li>
           <li>
-            <a class="nav-link" href="#divisions">Our Operations</a>
+            <a class="nav-link" href="#departments">Our Operations</a>
           </li>
           <li>
             <a class="nav-link" href="#core-team">Meet Our Team</a>
@@ -86,7 +86,7 @@
             <a class="nav-link" href="#contact">Reach Our Team</a>
           </li>
           <li>
-            <a class="nav-link" href="#" onclick="redirectTo('https://pentaminds.in', 'Entering Council...')"> Penta Minds</a>
+            <a class="nav-link" href="https://pentaminds.in" onclick="redirectTo(this.href, 'Entering Council...', event)"> Penta Minds</a>
           </li>
         </ul>
       </nav>
@@ -557,7 +557,7 @@
         <span class="pm-contact__label">Instagram</span>
       </li>
 
-      <!--<!-- Facebook  — EDIT: replace the link with the Council's Facebook page --
+      <!-- Facebook — EDIT: replace the link with the Council's Facebook page
       <li class="pm-contact__item">
         <a class="pm-contact__icon" href="https://go.pentaminds.in/facebook" target="_blank" rel="noopener" aria-label="Penta Minds on Facebook" title="Facebook">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
@@ -565,13 +565,14 @@
         <span class="pm-contact__label">Facebook</span>
       </li>
 
-      <!-- X  — EDIT: replace the link with the Council's X profile --
+      X — EDIT: replace the link with the Council's X profile
       <li class="pm-contact__item">
         <a class="pm-contact__icon" href="https://go.pentaminds.in/x" target="_blank" rel="noopener" aria-label="Penta Minds on X" title="X">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         </a>
         <span class="pm-contact__label">X</span>
-      </li>-->
+      </li>
+      -->
 
     </ul>
 
@@ -598,7 +599,7 @@
             <a class="nav-link" href="#leadership">Our Backbone</a>
           </li>
           <li>
-            <a class="nav-link" href="#divisions">Our Operations</a>
+            <a class="nav-link" href="#departments">Our Operations</a>
           </li>
           <li>
             <a class="nav-link" href="#core-team">Meet Our Team</a>
@@ -626,13 +627,14 @@
       </div>
     </div>
 <script>
-function redirectTo(url,label){
-      document.getElementById('redirect-label').textContent=label||'Opening portal...';
+function redirectTo(url, label, event) {
+      if (event) event.preventDefault();
+      if (!url) return;
+      document.getElementById('redirect-label').textContent = label || 'Opening portal...';
       document.getElementById('redirect-overlay').classList.add('active');
-      setTimeout(()=>{
-        window.location.href=url
-      }
-      ,650)
+      setTimeout(() => {
+        window.location.href = url;
+      }, 650);
     }
     const pageLoader=document.querySelector('.page-loader'),menuToggle=document.querySelector('.menu-toggle'),siteHeader=document.querySelector('.site-header'),navLinks=document.querySelector('.nav-links'),links=document.querySelectorAll('.nav-link'),sections=document.querySelectorAll('main section[id]'),revealItems=document.querySelectorAll('.reveal');
     const updateHeaderState=()=>siteHeader.classList.toggle('scrolled',window.scrollY>50);
@@ -785,9 +787,36 @@ function redirectTo(url,label){
      * Replaces localStorage avatar storage and client-side password checks.
      * ================================================================ */
 
-    const API_BASE = window.location.hostname === "localhost"
-  ? "http://localhost:3000/api"
-  : "https://api.pentaminds.in/api";
+    const isLocalHost = ["localhost", "127.0.0.1", "::1", ""].includes(window.location.hostname);
+    const API_BASE = isLocalHost
+      ? "http://localhost:3000/api"
+      : "https://api.pentaminds.in/api";
+
+    const sanitizeHttpUrl = (value) => {
+      const raw = String(value ?? "").trim();
+      if (!raw) return "";
+      try {
+        const parsed = new URL(raw);
+        return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "";
+      } catch {
+        return "";
+      }
+    };
+
+    const extractApiErrorMessage = (payload, status) => {
+      if (payload && typeof payload === "object") {
+        if (typeof payload.error === "string" && payload.error) {
+          return payload.error;
+        }
+        if (payload.error && typeof payload.error === "object") {
+          return payload.error.message || payload.error.code || `API ${status}`;
+        }
+        if (typeof payload.message === "string" && payload.message) {
+          return payload.message;
+        }
+      }
+      return `API ${status}`;
+    };
     
 
     const escapeHtml = (value) => String(value ?? "")
@@ -919,140 +948,93 @@ function redirectTo(url,label){
     ;
     
 
+const fetchMembersJson = async () => {
+  const url = `${API_BASE}/team-members?t=${Date.now()}`;
+  let lastError;
+
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      const rawBody = await res.text();
+      let payload = null;
+      try {
+        payload = rawBody ? JSON.parse(rawBody) : null;
+      } catch {
+        payload = null;
+      }
+
+      if (!res.ok || !payload || !payload.success) {
+        const err = new Error(extractApiErrorMessage(payload, res.status));
+        if (res.status >= 500 && attempt === 0) {
+          lastError = err;
+          await new Promise((resolve) => setTimeout(resolve, 1200));
+          continue;
+        }
+        throw err;
+      }
+
+      return payload;
+    } catch (err) {
+      lastError = err;
+      if (attempt === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        continue;
+      }
+      throw err;
+    }
+  }
+
+  throw lastError;
+};
+
 const loadTeamMembers = async () => {
-      
   const foundationalGrid = document.getElementById("foundational-team-container");
-      
   const coreGrid         = document.getElementById("team-grid-container");
-      
   const associatesGrid   = document.getElementById("associates-container");
-      
 
   // coreGrid must exist; if not, the page structure is broken
   if (!coreGrid) return;
-      
 
   // Error message template — reused across all containers on failure
-        const errMsg = '<p style="color:var(--muted);font-size:.9rem;grid-column:1/-1;'
+  const errMsg = '<p style="color:var(--muted);font-size:.9rem;grid-column:1/-1;'
     + 'text-align:center;padding:32px 0;">Team data temporarily unavailable. Please refresh.</p>';
-      
 
   try {
-        
-    const res = await fetch(
-      `${API_BASE}/team-members?t=${Date.now()}`,
-      {
-        cache: "no-store"
-      }
-    );
-
-    const rawBody = await res.text();
-    let payload = null;
-    try {
-      payload = rawBody ? JSON.parse(rawBody) : null;
-    } catch {
-      payload = null;
-    }
-
-    if (!res.ok || !payload || !payload.success) {
-      throw new Error(extractApiErrorMessage(payload, res.status));
-    }
-        
+    const payload = await fetchMembersJson();
 
     const members = Array.isArray(payload.data) ? payload.data : [];
-        
-/*
-    // ── Step 1: Partition members ─────────────────────────────────────
-            // Associates are rendered separately regardless of their team_type.
-            // Non-associates are split by team_type; absence defaults to "core".
-            const associates   = members.filter((m) => m.is_associate);
-        
-    const nonAssoc     = members.filter((m) => !m.is_associate);
-                
-    const core         = nonAssoc.filter((m) => m.team_type  === "team");
-*/
+    const associates = members.filter((m) => Boolean(m.is_associate));
+    const nonAssoc   = members.filter((m) => !Boolean(m.is_associate));
+    const core       = nonAssoc.filter((m) => {
+      const normalizedType = (m.team_type ?? "").trim();
+      return normalizedType === "" || normalizedType === "team" || normalizedType === "core";
+    });
 
-    const associates   = members.filter((m) => Boolean(m.is_associate));
-const nonAssoc     = members.filter((m) => !Boolean(m.is_associate));
-const core         = nonAssoc.filter((m) => {
-  const normalizedType = (m.team_type ?? "").trim();
-  return normalizedType === "" || normalizedType === "team" || normalizedType === "core";
-});
+    coreGrid.innerHTML = "";
 
-
-    /*
-    // ── Step 2: Render foundational members ───────────────────────────
-            if (foundationalGrid) {
-          
-      foundationalGrid.innerHTML = "";
-          
-      if (foundational.length > 0) {
-            
-        foundational.forEach((m) => foundationalGrid.appendChild(buildTeamCard(m)));
-            
-      
-          }
-           else {
-            
-        foundationalGrid.innerHTML =
-          '<p style="color:var(--muted);font-size:.9rem;grid-column:1/-1;'
-          + 'text-align:center;padding:32px 0;opacity:.65;">'
-          + 'Founding team members will appear here.</p>';
-            
-      
-          }
-          
-    
-        }
-        
-        */
-        
-    // ── Step 3: Render core members ─────────────────────────────────── 
-            coreGrid.innerHTML = "";
-        
     if (core.length > 0) {
-          
-      core.forEach((m) => coreGrid.appendChild(buildTeamCard(m)));
-          
-    
-        }
-         else {
-          
+      core.forEach((m) => {
+        const card = buildTeamCard(m);
+        card.classList.add("visible");
+        coreGrid.appendChild(card);
+      });
+    } else {
       coreGrid.innerHTML =
         '<p style="color:var(--muted);font-size:.9rem;grid-column:1/-1;'
         + 'text-align:center;padding:32px 0;opacity:.65;">'
         + 'Core team members will appear here.</p>';
-          
-    
-        }
-        
+    }
 
-    // ── Step 4: Render associates ─────────────────────────────────────
-            if (associatesGrid) {
-          
+    if (associatesGrid) {
       associatesGrid.innerHTML = "";
-          
-      associates.forEach((m) => associatesGrid.appendChild(buildTeamCard(m)));
-          
+      associates.forEach((m) => {
+        const card = buildTeamCard(m);
+        card.classList.add("visible");
+        associatesGrid.appendChild(card);
+      });
       associatesGrid.classList.add("associate-row");
-          
-    
-        }
-        
-
-    // ── Step 5: Re-register reveal observer on all new cards ──────────
-            if (typeof revealObserver !== "undefined") {
-          
-      document.querySelectorAll(".reveal:not(.visible)").forEach((el) =>
-        revealObserver.observe(el)
-      );
-          
-    
-        }
-        
-  
-      }
-       catch (err) {
+    }
+  } catch (err) {
         
     console.error("[loadTeamMembers]", err);
         
@@ -1077,35 +1059,6 @@ const core         = nonAssoc.filter((m) => {
 
 
 </script>
-  
-    <script>
-      {
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navLinks = document.querySelector('.nav-links');
-        if (menuToggle && navLinks) {
-          menuToggle.addEventListener('click', () => {
-            const isOpen = menuToggle.classList.toggle('open');
-            navLinks.classList.toggle('open', isOpen);
-            menuToggle.setAttribute('aria-expanded', String(isOpen));
-          });
-          // Close on nav link click
-          navLinks.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-              menuToggle.classList.remove('open');
-              navLinks.classList.remove('open');
-              menuToggle.setAttribute('aria-expanded', 'false');
-            });
-          });
-        }
-
-        const header = document.querySelector('.site-header');
-        if (header) {
-          window.addEventListener('scroll', () => {
-            header.classList.toggle('scrolled', window.scrollY > 40);
-          }, { passive: true });
-        }
-      }
-    </script>
 
   </body>
 </html>
