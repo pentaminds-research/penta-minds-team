@@ -711,8 +711,8 @@
         .team-card {
           grid-column:span 2;
           text-align:center;
-          padding: 10px;
-          margin: 20px;
+              margin: 20px; padding: 10px;
+             
         }
         .team-card:nth-child(4) {
           grid-column:2/span 2
@@ -2607,4 +2607,519 @@ img, svg { max-width: 100%; }
 @media (hover: none) {
   .info-card:hover, .team-card:hover, .associate-card:hover, .objective-card:hover,
   .resource-card:hover, .project-card:hover, .btn:hover { transform: none; }
+}
+
+/* =====================================================================
+   STRUCTURED TEAM ORG-CHART HIERARCHY
+   Matches the 5-tier organizational structure:
+   President -> 2x Executive Director -> Managing Director ->
+   4x Head of Division -> 4x Team Lead (+ Operational Members grid)
+   ===================================================================== */
+.pm-org-wrap {
+  margin-top: 42px;
+  width: 100%;
+}
+
+.pm-org-tree {
+  --org-line: #0D2145;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.pm-org-tier {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+}
+
+.pm-org-tier--single {
+  justify-content: center;
+}
+
+.pm-org-tier--two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  justify-content: center;
+  width: 100%;
+  max-width: 580px;
+}
+
+.pm-org-branches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.pm-org-branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Connectors */
+.pm-org-stem {
+  width: 2px;
+  height: 22px;
+  background: var(--org-line);
+  margin: 0 auto;
+  position: relative;
+}
+
+.pm-org-arrow-down {
+  width: 2px;
+  height: 24px;
+  background: var(--org-line);
+  margin: 0 auto;
+  position: relative;
+}
+
+.pm-org-arrow-down::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--org-line);
+}
+
+.pm-org-split {
+  position: relative;
+  height: 44px;
+  margin: 0 auto;
+}
+
+.pm-org-split--two {
+  width: 100%;
+  max-width: 580px;
+}
+
+.pm-org-split--two::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  background: var(--org-line);
+  transform: translateX(-50%);
+}
+
+.pm-org-split--two::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: calc(25% - 10px);
+  right: calc(25% - 10px);
+  height: 2px;
+  background: var(--org-line);
+}
+
+.pm-org-split--two .pm-org-drop-left,
+.pm-org-split--two .pm-org-drop-right {
+  position: absolute;
+  top: 20px;
+  width: 2px;
+  height: 24px;
+  background: var(--org-line);
+}
+
+.pm-org-split--two .pm-org-drop-left { left: calc(25% - 10px); }
+.pm-org-split--two .pm-org-drop-right { right: calc(25% - 10px); }
+
+.pm-org-split--two .pm-org-drop-left::after,
+.pm-org-split--two .pm-org-drop-right::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--org-line);
+}
+
+.pm-org-merge {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  height: 44px;
+  margin: 0 auto;
+}
+
+.pm-org-merge::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: calc(25% - 10px);
+  right: calc(25% - 10px);
+  height: 2px;
+  background: var(--org-line);
+}
+
+.pm-org-merge::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 2px;
+  height: 22px;
+  background: var(--org-line);
+  transform: translateX(-50%);
+}
+
+.pm-org-merge .pm-org-rise-left,
+.pm-org-merge .pm-org-rise-right {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 22px;
+  background: var(--org-line);
+}
+
+.pm-org-merge .pm-org-rise-left { left: calc(25% - 10px); }
+.pm-org-merge .pm-org-rise-right { right: calc(25% - 10px); }
+
+.pm-org-merge .pm-org-merge-tip {
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--org-line);
+  z-index: 2;
+}
+
+.pm-org-split--four {
+  width: 100%;
+  height: 44px;
+  position: relative;
+}
+
+.pm-org-split--four::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  background: var(--org-line);
+  transform: translateX(-50%);
+}
+
+.pm-org-split--four::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: calc(12.5% - 7.5px);
+  right: calc(12.5% - 7.5px);
+  height: 2px;
+  background: var(--org-line);
+}
+
+.pm-org-split--four .pm-org-drop {
+  position: absolute;
+  top: 20px;
+  width: 2px;
+  height: 24px;
+  background: var(--org-line);
+}
+
+.pm-org-split--four .pm-org-drop--1 { left: calc(12.5% - 7.5px); }
+.pm-org-split--four .pm-org-drop--2 { left: calc(37.5% - 2.5px); }
+.pm-org-split--four .pm-org-drop--3 { left: calc(62.5% + 2.5px); }
+.pm-org-split--four .pm-org-drop--4 { left: calc(87.5% + 7.5px); }
+
+.pm-org-split--four .pm-org-drop::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--org-line);
+}
+
+/* Org Node Cards */
+.pm-org-node {
+  background: var(--white);
+  border: 2px solid #CBD5E1;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(13, 33, 69, 0.08);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 290px;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.pm-org-node:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(13, 33, 69, 0.14);
+}
+
+.pm-org-node__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 14px;
+  font-weight: 800;
+  font-size: 0.94rem;
+  line-height: 1.2;
+}
+
+.pm-org-node__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 10px;
+  border-right: 1.5px solid currentColor;
+  flex-shrink: 0;
+}
+
+.pm-org-node__icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.pm-org-node__title {
+  text-align: left;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.pm-org-node__body {
+  padding: 16px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  flex: 1;
+}
+
+.pm-org-node__body .avatar {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 4px;
+  font-size: 1rem;
+  border: 3px solid rgba(13, 33, 69, 0.1);
+}
+
+.pm-org-node__name {
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.pm-org-node__subrole {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pm-org-node__division {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background: rgba(13, 33, 69, 0.06);
+  color: var(--navy);
+}
+
+.pm-org-node__vacant {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-style: italic;
+  padding: 8px 0;
+}
+
+.pm-org-node__body .linkedin {
+  margin-top: 4px;
+  min-height: 32px;
+  min-width: 32px;
+  font-size: 0.82rem;
+}
+
+/* Tier Color Themes matching Org-Chart */
+.pm-org-node--president {
+  border-color: #0D2145;
+  max-width: 300px;
+}
+.pm-org-node--president .pm-org-node__head {
+  background: #0D2145;
+  color: #FFFFFF;
+}
+
+.pm-org-node--exec {
+  border-color: #4E8FD6;
+}
+.pm-org-node--exec .pm-org-node__head {
+  background: #D9ECFF;
+  color: #0D2145;
+  border-bottom: 1.5px solid #9CC7F2;
+}
+
+.pm-org-node--md {
+  border-color: #0B4EA2;
+  max-width: 300px;
+}
+.pm-org-node--md .pm-org-node__head {
+  background: #0B4EA2;
+  color: #FFFFFF;
+}
+
+.pm-org-node--head {
+  border-color: #8466DC;
+  max-width: none;
+}
+.pm-org-node--head .pm-org-node__head {
+  background: #E6DDFD;
+  color: #0D2145;
+  border-bottom: 1.5px solid #C5B3F8;
+}
+
+.pm-org-node--lead {
+  border-color: #3FA86F;
+  max-width: none;
+}
+.pm-org-node--lead .pm-org-node__head {
+  background: #D5F5E3;
+  color: #0D2145;
+  border-bottom: 1.5px solid #9CE0BA;
+}
+
+.pm-org-branch .pm-org-arrow-down {
+  height: 22px;
+}
+
+.pm-org-lead-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Operational Members Subsection below Org-Chart */
+.pm-org-members-block {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.pm-org-members-heading {
+  color: var(--navy);
+  font-family: var(--heading);
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.pm-org-members-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+#team-grid-container.pm-org-members-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+#team-grid-container.pm-org-members-grid .team-card {
+  flex: 1 1 250px;
+  max-width: 300px;
+  grid-column: auto !important;
+}
+
+/* Responsive Org-Chart */
+@media (max-width: 960px) {
+  .pm-org-branches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .pm-org-split--four {
+    height: 24px;
+  }
+  .pm-org-split--four::after,
+  .pm-org-split--four .pm-org-drop {
+    display: none;
+  }
+  .pm-org-split--four::before {
+    height: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pm-org-tier--two {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 320px;
+  }
+
+  .pm-org-split--two,
+  .pm-org-merge {
+    height: 24px;
+    max-width: 320px;
+  }
+
+  .pm-org-split--two::after,
+  .pm-org-split--two .pm-org-drop-left,
+  .pm-org-split--two .pm-org-drop-right,
+  .pm-org-merge::before,
+  .pm-org-merge .pm-org-rise-left,
+  .pm-org-merge .pm-org-rise-right {
+    display: none;
+  }
+
+  .pm-org-split--two::before {
+    height: 24px;
+  }
+
+  .pm-org-merge::after {
+    top: 0;
+    height: 24px;
+  }
+
+  .pm-org-branches {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin: 0 auto;
+    gap: 24px;
+  }
+
+  .pm-org-node {
+    max-width: 320px;
+  }
+}
+
+@media (hover: none) {
+  .pm-org-node:hover {
+    transform: none;
+  }
 }

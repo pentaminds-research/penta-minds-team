@@ -126,90 +126,92 @@
 
     <div class="reveal">
       <h2 class="section-title">The Backbone Behind Us</h2>
-      <span class="orange-rule"></span>
+      <span class="orange-rule" style="margin-left:auto;margin-right:auto;"></span>
     </div>
 
-    <div class="leadership-grid" >
-
-      <article class="team-card reveal" data-member-id="priyadharshini-k-k" id="le">
-        <span class="avatar" data-initials="PK">
-          <img
-            src="https://ik.imagekit.io/pmrc/assets/images/members/executive/president.png"
-            alt="Priyadharshini K K"
-          >
-        </span>
-
-        <h3>Priyadharshini K K</h3>
-        <span class="badge">President</span>
-
-        <!--<div class="profile-action">
-          <a
-            class="btn btn-orange"
-            href="#"
-            onclick="redirectTo('https://priya.pentaminds.in', 'Opening President Profile...')"
-          >View Profile</a>
-        </div>-->
-      </article>
-
-
-      <article class="team-card reveal" data-member-id="vishnu-selvam" id="l">
-        <span class="avatar" data-initials="VS">
-          <img
-            src="https://ik.imagekit.io/pmrc/assets/images/members/executive/executive-director.png"
-            alt="Vishnu Selvam"
-          >
-        </span>
-
-        <h3>Vishnu Selvam</h3>
-        <span class="badge">Executive Director</span>
-
-        <!--<div class="profile-action">
-          <a
-            class="btn btn-orange"
-            href="#"
-            onclick="redirectTo('https://vishnu.pentaminds.in', 'Opening Director Profile...')"
-          >View Profile</a>
-        </div>-->
-      </article>
-
-      <article id="box" class="team-card reveal" data-member-id="vishnupriyan-p" id="e">
-        <span class="avatar" data-initials="VP">
-          <img
-            src="https://ik.imagekit.io/pmrc/assets/images/members/executive/executive-director.png"
-            alt="Vishnupriyan P"
-          >
-        </span>
-
-        <h3>Vishnupriyan P</h3>
-        <span class="badge">Executive Director</span>
-
-        <div class="profile-action">
-         
+    <div class="pm-org-wrap" id="executive-org-tree" aria-label="Executive leadership structure">
+      <div class="pm-org-tree">
+        <div class="pm-org-tier pm-org-tier--single">
+          <article class="pm-org-node pm-org-node--president" data-member-id="priyadharshini-k-k">
+            <div class="pm-org-node__head">
+              <span class="pm-org-node__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6v1H4v-1z"/></svg>
+              </span>
+              <span class="pm-org-node__title">President</span>
+            </div>
+            <div class="pm-org-node__body">
+              <span class="avatar" data-initials="PK">
+                <img src="https://ik.imagekit.io/pmrc/assets/images/members/executive/president.png" alt="Priyadharshini K K">
+              </span>
+              <h3 class="pm-org-node__name">Priyadharshini K K</h3>
+              <span class="pm-org-node__subrole">President</span>
+            </div>
+          </article>
         </div>
-      </article>
 
-    
-      <article id="box1" class="team-card reveal" data-member-id="hariharan-selvakumar" id="v">
-        <span class="avatar" data-initials="HS">
-          <img
-            src="https://ik.imagekit.io/pmrc/assets/images/members/executive/managing-director.png"
-            alt="Hariharan Selvakumar"
-          >
-        </span>
+        <div class="pm-org-split pm-org-split--two" aria-hidden="true">
+          <span class="pm-org-drop-left"></span>
+          <span class="pm-org-drop-right"></span>
+        </div>
 
-        <h3>Hariharan Selvakumar</h3>
-        <span class="badge">Managing Director</span>
+        <div class="pm-org-tier pm-org-tier--two">
+          <article class="pm-org-node pm-org-node--exec" data-member-id="vishnu-selvam">
+            <div class="pm-org-node__head">
+              <span class="pm-org-node__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6v1H4v-1z"/></svg>
+              </span>
+              <span class="pm-org-node__title">Executive<br>Director</span>
+            </div>
+            <div class="pm-org-node__body">
+              <span class="avatar" data-initials="VS">
+                <img src="https://ik.imagekit.io/pmrc/assets/images/members/executive/executive-director.png" alt="Vishnu Selvam">
+              </span>
+              <h3 class="pm-org-node__name">Vishnu Selvam</h3>
+              <span class="pm-org-node__subrole">Executive Director</span>
+            </div>
+          </article>
 
-        <!--<div class="profile-action">
-          <a
-            class="btn btn-orange"
-            href="#"
-            onclick="redirectTo('https://hariharan.pentaminds.in', 'Opening Director Profile...')"
-          >View Profile</a>
-        </div>-->
-      </article>
+          <article class="pm-org-node pm-org-node--exec" data-member-id="vishnupriyan-p">
+            <div class="pm-org-node__head">
+              <span class="pm-org-node__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6v1H4v-1z"/></svg>
+              </span>
+              <span class="pm-org-node__title">Executive<br>Director</span>
+            </div>
+            <div class="pm-org-node__body">
+              <span class="avatar" data-initials="VP">
+                <img src="https://ik.imagekit.io/pmrc/assets/images/members/executive/co-founder.png" alt="Vishnupriyan P">
+              </span>
+              <h3 class="pm-org-node__name">Vishnupriyan P</h3>
+              <span class="pm-org-node__subrole">Executive Director</span>
+            </div>
+          </article>
+        </div>
 
+        <div class="pm-org-merge" aria-hidden="true">
+          <span class="pm-org-rise-left"></span>
+          <span class="pm-org-rise-right"></span>
+          <span class="pm-org-merge-tip"></span>
+        </div>
 
+        <div class="pm-org-tier pm-org-tier--single">
+          <article class="pm-org-node pm-org-node--md" data-member-id="hariharan-selvakumar">
+            <div class="pm-org-node__head">
+              <span class="pm-org-node__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6v1H4v-1z"/></svg>
+              </span>
+              <span class="pm-org-node__title">Managing<br>Director</span>
+            </div>
+            <div class="pm-org-node__body">
+              <span class="avatar" data-initials="HS">
+                <img src="https://ik.imagekit.io/pmrc/assets/images/members/executive/managing-director.png" alt="Hariharan Selvakumar">
+              </span>
+              <h3 class="pm-org-node__name">Hariharan Selvakumar</h3>
+              <span class="pm-org-node__subrole">Managing Director</span>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -314,23 +316,28 @@
       </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       CORE TEAM
-       Members with team_type === "team" (or no team_type) render here.
-       Dynamic section — subject to future additions and changes.
-       Container: #team-grid-container  ← ID preserved from original
+       CORE TEAM — Structured Organizational Hierarchy
+       Members with team_type === "team" render dynamically from Supabase.
        ═══════════════════════════════════════════════════════════ -->
   <section class="section" id="core-team" style="background:var(--light)">
     <div class="container text-center">
       <h2 class="section-title reveal">Our Operational Team</h2>
-      <span class="orange-rule reveal" style="margin-left:auto;margin-right:auto;">
-          </span>
+      <span class="orange-rule reveal" style="margin-left:auto;margin-right:auto;"></span>
       <p class="subtitle reveal">
-        The active researchers and contributors currently driving Penta Minds
+        The active leaders, division heads, and contributors currently driving Penta Minds
         as an independent research initiative.
       </p>
-      <div class="team-grid" id="team-grid-container" aria-label="Core team members">
-        <!-- Populated dynamically — members with team_type "team"
-             from GET /api/team-members -->
+
+      <div class="pm-org-wrap" id="team-org-chart" aria-label="Structured team organizational hierarchy">
+        <!-- Populated dynamically as a 5-tier org tree from GET /api/team-members -->
+      </div>
+
+      <div class="pm-org-members-block" id="operational-members-block" hidden>
+        <h3 class="pm-org-members-heading">Team Members &amp; Contributors</h3>
+        <p class="pm-org-members-sub">Operational and research contributors across the Council.</p>
+        <div class="team-grid pm-org-members-grid" id="team-grid-container" aria-label="Operational team members">
+          <!-- Populated dynamically with non-lead team_type === "team" members -->
+        </div>
       </div>
     </div>
   </section>
@@ -942,11 +949,390 @@ function redirectTo(url, label, event) {
       }
 
       return el;
-    
-    
+    };
+
+const ORG_DIVISIONS = [
+  { key: "strategy", label: "Strategy Division", keywords: ["strategy"] },
+  { key: "research", label: "Research Division", keywords: ["research"] },
+  { key: "outreach", label: "Outreach Division", keywords: ["outreach", "media", "community"] },
+  { key: "infrastructure", label: "Infrastructure Division", keywords: ["infrastructure", "development", "security", "design", "tech"] }
+];
+
+const PERSON_ICON_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6v1H4v-1z"/></svg>';
+const TEAM_LEAD_ICON_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3"/><circle cx="6" cy="9" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M7.5 19c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5v1h-9v-1zm-5.5 0c0-2.2 1.4-3.6 3.5-3.9-.6.9-1 2.1-1 3.4V20H2v-1zm17 1v-1.5c0-1.3-.4-2.5-1-3.4 2.1.3 3.5 1.7 3.5 3.9v1H19z"/></svg>';
+
+const normalizeNameKey = (value) => String(value ?? "")
+  .toLowerCase()
+  .replace(/[^a-z0-9]/g, "");
+
+const attachAvatarFallback = (rootEl, fallbackInitials) => {
+  const avatarImg = rootEl.querySelector(".avatar img");
+  const avatarWrap = rootEl.querySelector(".avatar");
+  if (avatarImg && avatarWrap) {
+    avatarImg.addEventListener("error", () => {
+      avatarImg.remove();
+      const fallback = document.createElement("span");
+      fallback.className = "avatar-initials";
+      fallback.setAttribute("aria-hidden", "true");
+      fallback.textContent = String(fallbackInitials ?? "");
+      avatarWrap.appendChild(fallback);
+    });
+  }
+};
+
+const buildOrgNode = ({ tierClass, headerTitleHtml, iconSvg, member, divisionLabel, vacantLabel }) => {
+  const el = document.createElement("article");
+  el.className = `pm-org-node ${tierClass}`;
+
+  let bodyHtml = "";
+  if (member) {
+    const name = escapeHtml(member.member_name);
+    const role = escapeHtml(member.role);
+    const initials = escapeHtml(member.initials);
+    const slug = escapeHtml(member.member_slug);
+    const safeImageUrl = sanitizeHttpUrl(member.image_url);
+    const safeLinkedinUrl = sanitizeHttpUrl(member.linkedin_url);
+    const imageUrl = safeImageUrl ? escapeHtml(safeImageUrl) : "";
+    const linkedinUrl = safeLinkedinUrl ? escapeHtml(safeLinkedinUrl) : "";
+
+    el.dataset.memberId = member.member_slug || "";
+
+    const avatarHtml = `
+      <span class="avatar" data-member-id="${slug}" data-initials="${initials}">
+        ${imageUrl
+          ? `<img src="${imageUrl}" alt="${name} photo" loading="lazy" width="72" height="72">`
+          : `<span class="avatar-initials" aria-hidden="true">${initials}</span>`
+        }
+      </span>
+    `;
+    const divisionChip = divisionLabel
+      ? `<span class="pm-org-node__division">${escapeHtml(divisionLabel)}</span>`
+      : "";
+    const linkedinBtn = linkedinUrl
+      ? `<a class="linkedin" href="${linkedinUrl}" target="_blank" rel="noopener noreferrer" aria-label="${name} LinkedIn profile">in</a>`
+      : "";
+
+    bodyHtml = `
+      ${avatarHtml}
+      <h3 class="pm-org-node__name">${name}</h3>
+      <span class="pm-org-node__subrole">${role}</span>
+      ${divisionChip}
+      ${linkedinBtn}
+    `;
+  } else {
+    const divisionChip = divisionLabel
+      ? `<span class="pm-org-node__division">${escapeHtml(divisionLabel)}</span>`
+      : "";
+    bodyHtml = `
+      ${divisionChip}
+      <span class="pm-org-node__vacant">${escapeHtml(vacantLabel || "To be assigned")}</span>
+    `;
+  }
+
+  el.innerHTML = `
+    <div class="pm-org-node__head">
+      <span class="pm-org-node__icon" aria-hidden="true">${iconSvg}</span>
+      <span class="pm-org-node__title">${headerTitleHtml}</span>
+    </div>
+    <div class="pm-org-node__body">${bodyHtml}</div>
+  `;
+
+  if (member) {
+    attachAvatarFallback(el, member.initials);
+  }
+
+  return el;
+};
+
+const classifyDivisionIndex = (roleText) => {
+  const lower = String(roleText ?? "").toLowerCase();
+  return ORG_DIVISIONS.findIndex((div) => div.keywords.some((kw) => lower.includes(kw)));
+};
+
+const enrichExecutive = (member, fallbackByName) => {
+  if (!member) return null;
+  const fallback = fallbackByName.get(normalizeNameKey(member.member_name));
+  if (!fallback) return member;
+  return {
+    ...member,
+    image_url: sanitizeHttpUrl(member.image_url) ? member.image_url : fallback.image_url,
+    linkedin_url: sanitizeHttpUrl(member.linkedin_url) ? member.linkedin_url : fallback.linkedin_url
+  };
+};
+
+const renderStructuredTeam = (allMembers, orgContainer, operationalBlock, coreGrid) => {
+  const homeMembers = allMembers.filter((m) => (m.team_type ?? "").trim().toLowerCase() === "home");
+  const fallbackByName = new Map();
+  homeMembers.forEach((m) => {
+    const key = normalizeNameKey(m.member_name);
+    if (key && !fallbackByName.has(key)) {
+      fallbackByName.set(key, m);
     }
-    ;
-    
+  });
+
+  // Also keep static defaults from #executive-org-tree as fallback for top tiers
+  const defaultPresident = {
+    member_slug: "priyadharshini-k-k",
+    member_name: "Priyadharshini K K",
+    role: "President",
+    initials: "PK",
+    image_url: "https://ik.imagekit.io/pmrc/assets/images/members/executive/president.png",
+    linkedin_url: fallbackByName.get("priyadharshinikk")?.linkedin_url || ""
+  };
+  const defaultExecDirectors = [
+    {
+      member_slug: "vishnu-selvam",
+      member_name: "Vishnu Selvam",
+      role: "Executive Director",
+      initials: "VS",
+      image_url: fallbackByName.get("vishnuselvam")?.image_url || "https://ik.imagekit.io/pmrc/assets/images/members/executive/executive-director.png",
+      linkedin_url: fallbackByName.get("vishnuselvam")?.linkedin_url || ""
+    },
+    {
+      member_slug: "vishnupriyan-p",
+      member_name: "Vishnupriyan P",
+      role: "Executive Director",
+      initials: "VP",
+      image_url: fallbackByName.get("vishnupriyanp")?.image_url || "https://ik.imagekit.io/pmrc/assets/images/members/executive/co-founder.png",
+      linkedin_url: fallbackByName.get("vishnupriyanp")?.linkedin_url || ""
+    }
+  ];
+  const defaultMD = {
+    member_slug: "hariharan-selvakumar",
+    member_name: "Hariharan Selvakumar",
+    role: "Managing Director",
+    initials: "HS",
+    image_url: fallbackByName.get("hariharanselvakumar")?.image_url || "https://ik.imagekit.io/pmrc/assets/images/members/executive/managing-director.png",
+    linkedin_url: fallbackByName.get("hariharanselvakumar")?.linkedin_url || ""
+  };
+
+  const coreTeam = allMembers.filter((m) => {
+    const normalizedType = (m.team_type ?? "").trim().toLowerCase();
+    return !Boolean(m.is_associate) && normalizedType === "team";
+  });
+
+  const usedSlugs = new Set();
+  const takeFirst = (predicate) => {
+    const found = coreTeam.find((m) => !usedSlugs.has(m.member_slug) && predicate(m));
+    if (found) usedSlugs.add(found.member_slug);
+    return found ? enrichExecutive(found, fallbackByName) : null;
+  };
+
+  // Tier 1: President
+  const president = takeFirst((m) => /\bpresident\b/i.test(m.role || "")) || defaultPresident;
+
+  // Tier 2: Executive Directors (2 slots)
+  const execDirectors = [];
+  for (let i = 0; i < 2; i += 1) {
+    const found = takeFirst((m) => /executive\s*director/i.test(m.role || ""));
+    if (found) execDirectors.push(found);
+  }
+  defaultExecDirectors.forEach((def) => {
+    if (execDirectors.length < 2 && !execDirectors.some((e) => normalizeNameKey(e.member_name) === normalizeNameKey(def.member_name))) {
+      execDirectors.push(def);
+    }
+  });
+
+  // Tier 3: Managing Director
+  const managingDirector = takeFirst((m) => /managing\s*director/i.test(m.role || "")) || defaultMD;
+
+  // Tier 4: Head of Division (4 slots)
+  const divisionHeads = [null, null, null, null];
+  const unplacedHeads = [];
+  coreTeam.forEach((m) => {
+    if (usedSlugs.has(m.member_slug)) return;
+    if (/\bhead\b|division\s*head/i.test(m.role || "")) {
+      usedSlugs.add(m.member_slug);
+      const enriched = enrichExecutive(m, fallbackByName);
+      const divIdx = classifyDivisionIndex(m.role);
+      if (divIdx >= 0 && !divisionHeads[divIdx]) {
+        divisionHeads[divIdx] = enriched;
+      } else {
+        unplacedHeads.push(enriched);
+      }
+    }
+  });
+  unplacedHeads.forEach((head) => {
+    const emptyIdx = divisionHeads.findIndex((item) => item === null);
+    if (emptyIdx >= 0) divisionHeads[emptyIdx] = head;
+  });
+
+  // Tier 5: Team Leads (4 primary slots, plus stack any overflow neatly)
+  const divisionLeads = [[], [], [], []];
+  const leadCandidates = [];
+  coreTeam.forEach((m) => {
+    if (usedSlugs.has(m.member_slug)) return;
+    if (/\blead\b|\bmanager\b/i.test(m.role || "")) {
+      usedSlugs.add(m.member_slug);
+      leadCandidates.push(enrichExecutive(m, fallbackByName));
+    }
+  });
+
+  const extraLeads = [];
+  leadCandidates.forEach((lead) => {
+    const divIdx = classifyDivisionIndex(lead.role);
+    if (divIdx >= 0 && divisionLeads[divIdx].length === 0) {
+      divisionLeads[divIdx].push(lead);
+    } else {
+      extraLeads.push(lead);
+    }
+  });
+  extraLeads.forEach((lead) => {
+    const emptyIdx = divisionLeads.findIndex((arr) => arr.length === 0);
+    if (emptyIdx >= 0) {
+      divisionLeads[emptyIdx].push(lead);
+    } else {
+      const divIdx = classifyDivisionIndex(lead.role);
+      divisionLeads[divIdx >= 0 ? divIdx : 3].push(lead);
+    }
+  });
+
+  // Build the 5-tier org chart matching the uploaded structure
+  const tree = document.createElement("div");
+  tree.className = "pm-org-tree";
+
+  const tier1 = document.createElement("div");
+  tier1.className = "pm-org-tier pm-org-tier--single";
+  tier1.appendChild(buildOrgNode({
+    tierClass: "pm-org-node--president",
+    headerTitleHtml: "President",
+    iconSvg: PERSON_ICON_SVG,
+    member: president
+  }));
+
+  const splitTwo = document.createElement("div");
+  splitTwo.className = "pm-org-split pm-org-split--two";
+  splitTwo.setAttribute("aria-hidden", "true");
+  splitTwo.innerHTML = '<span class="pm-org-drop-left"></span><span class="pm-org-drop-right"></span>';
+
+  const tier2 = document.createElement("div");
+  tier2.className = "pm-org-tier pm-org-tier--two";
+  execDirectors.slice(0, 2).forEach((ed) => {
+    tier2.appendChild(buildOrgNode({
+      tierClass: "pm-org-node--exec",
+      headerTitleHtml: "Executive<br>Director",
+      iconSvg: PERSON_ICON_SVG,
+      member: ed
+    }));
+  });
+
+  const mergeTwo = document.createElement("div");
+  mergeTwo.className = "pm-org-merge";
+  mergeTwo.setAttribute("aria-hidden", "true");
+  mergeTwo.innerHTML = '<span class="pm-org-rise-left"></span><span class="pm-org-rise-right"></span><span class="pm-org-merge-tip"></span>';
+
+  const tier3 = document.createElement("div");
+  tier3.className = "pm-org-tier pm-org-tier--single";
+  tier3.appendChild(buildOrgNode({
+    tierClass: "pm-org-node--md",
+    headerTitleHtml: "Managing<br>Director",
+    iconSvg: PERSON_ICON_SVG,
+    member: managingDirector
+  }));
+
+  const splitFour = document.createElement("div");
+  splitFour.className = "pm-org-split pm-org-split--four";
+  splitFour.setAttribute("aria-hidden", "true");
+  splitFour.innerHTML = '<span class="pm-org-drop pm-org-drop--1"></span><span class="pm-org-drop pm-org-drop--2"></span><span class="pm-org-drop pm-org-drop--3"></span><span class="pm-org-drop pm-org-drop--4"></span>';
+
+  const branches = document.createElement("div");
+  branches.className = "pm-org-branches";
+
+  ORG_DIVISIONS.forEach((div, idx) => {
+    const branch = document.createElement("div");
+    branch.className = "pm-org-branch";
+
+    branch.appendChild(buildOrgNode({
+      tierClass: "pm-org-node--head",
+      headerTitleHtml: "Head of<br>Division",
+      iconSvg: PERSON_ICON_SVG,
+      member: divisionHeads[idx],
+      divisionLabel: div.label,
+      vacantLabel: "Position Open"
+    }));
+
+    const arrow = document.createElement("div");
+    arrow.className = "pm-org-arrow-down";
+    arrow.setAttribute("aria-hidden", "true");
+    branch.appendChild(arrow);
+
+    const leadStack = document.createElement("div");
+    leadStack.className = "pm-org-lead-stack";
+    const leads = divisionLeads[idx];
+    if (leads.length > 0) {
+      leads.forEach((lead) => {
+        leadStack.appendChild(buildOrgNode({
+          tierClass: "pm-org-node--lead",
+          headerTitleHtml: "Team<br>Lead",
+          iconSvg: TEAM_LEAD_ICON_SVG,
+          member: lead
+        }));
+      });
+    } else {
+      leadStack.appendChild(buildOrgNode({
+        tierClass: "pm-org-node--lead",
+        headerTitleHtml: "Team<br>Lead",
+        iconSvg: TEAM_LEAD_ICON_SVG,
+        member: null,
+        divisionLabel: div.label,
+        vacantLabel: "Position Open"
+      }));
+    }
+    branch.appendChild(leadStack);
+    branches.appendChild(branch);
+  });
+
+  tree.appendChild(tier1);
+  tree.appendChild(splitTwo);
+  tree.appendChild(tier2);
+  tree.appendChild(mergeTwo);
+  tree.appendChild(tier3);
+  tree.appendChild(splitFour);
+  tree.appendChild(branches);
+
+  orgContainer.innerHTML = "";
+  orgContainer.appendChild(tree);
+
+  // Render remaining non-lead operational members below the tree
+  const remainingMembers = coreTeam.filter((m) => !usedSlugs.has(m.member_slug));
+  coreGrid.innerHTML = "";
+
+  if (remainingMembers.length > 0) {
+    remainingMembers.forEach((m) => {
+      const card = buildTeamCard(enrichExecutive(m, fallbackByName));
+      card.classList.add("visible");
+      coreGrid.appendChild(card);
+    });
+    if (operationalBlock) operationalBlock.hidden = false;
+  } else if (operationalBlock) {
+    operationalBlock.hidden = true;
+  }
+
+  // Enrich top #executive-org-tree cards with LinkedIn / photo if present in Supabase
+  const execTree = document.getElementById("executive-org-tree");
+  if (execTree) {
+    execTree.querySelectorAll(".pm-org-node").forEach((node) => {
+      const nameEl = node.querySelector(".pm-org-node__name");
+      const bodyEl = node.querySelector(".pm-org-node__body");
+      if (!nameEl || !bodyEl) return;
+      const match = fallbackByName.get(normalizeNameKey(nameEl.textContent));
+      if (match) {
+        const safeLinkedin = sanitizeHttpUrl(match.linkedin_url);
+        if (safeLinkedin && !bodyEl.querySelector(".linkedin")) {
+          const a = document.createElement("a");
+          a.className = "linkedin";
+          a.href = safeLinkedin;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.setAttribute("aria-label", `${match.member_name} LinkedIn profile`);
+          a.textContent = "in";
+          bodyEl.appendChild(a);
+        }
+      }
+      attachAvatarFallback(node, node.querySelector(".avatar")?.dataset.initials || "");
+    });
+  }
+};
 
 const fetchMembersJson = async () => {
   const url = `${API_BASE}/team-members?t=${Date.now()}`;
@@ -989,43 +1375,26 @@ const fetchMembersJson = async () => {
 
 const loadTeamMembers = async () => {
   const foundationalGrid = document.getElementById("foundational-team-container");
+  const orgContainer     = document.getElementById("team-org-chart");
+  const operationalBlock = document.getElementById("operational-members-block");
   const coreGrid         = document.getElementById("team-grid-container");
   const associatesGrid   = document.getElementById("associates-container");
 
-  // coreGrid must exist; if not, the page structure is broken
-  if (!coreGrid) return;
+  if (!coreGrid && !orgContainer) return;
 
-  // Error message template — reused across all containers on failure
   const errMsg = '<p style="color:var(--muted);font-size:.9rem;grid-column:1/-1;'
     + 'text-align:center;padding:32px 0;">Team data temporarily unavailable. Please refresh.</p>';
 
   try {
     const payload = await fetchMembersJson();
-
     const members = Array.isArray(payload.data) ? payload.data : [];
-    const associates = members.filter((m) => Boolean(m.is_associate));
-    const nonAssoc   = members.filter((m) => !Boolean(m.is_associate));
-    const core       = nonAssoc.filter((m) => {
-      const normalizedType = (m.team_type ?? "").trim().toLowerCase();
-      return normalizedType === "team";
-    });
 
-    coreGrid.innerHTML = "";
-
-    if (core.length > 0) {
-      core.forEach((m) => {
-        const card = buildTeamCard(m);
-        card.classList.add("visible");
-        coreGrid.appendChild(card);
-      });
-    } else {
-      coreGrid.innerHTML =
-        '<p style="color:var(--muted);font-size:.9rem;grid-column:1/-1;'
-        + 'text-align:center;padding:32px 0;opacity:.65;">'
-        + 'Core team members will appear here.</p>';
+    if (orgContainer && coreGrid) {
+      renderStructuredTeam(members, orgContainer, operationalBlock, coreGrid);
     }
 
     if (associatesGrid) {
+      const associates = members.filter((m) => Boolean(m.is_associate));
       associatesGrid.innerHTML = "";
       associates.forEach((m) => {
         const card = buildTeamCard(m);
@@ -1035,29 +1404,17 @@ const loadTeamMembers = async () => {
       associatesGrid.classList.add("associate-row");
     }
   } catch (err) {
-        
     console.error("[loadTeamMembers]", err);
-        
     if (foundationalGrid) foundationalGrid.innerHTML = errMsg;
-        
-    coreGrid.innerHTML = errMsg;
-        
-  
-      }
-      
-    }
-    ;
-    
+    if (orgContainer) orgContainer.innerHTML = errMsg;
+    if (operationalBlock) operationalBlock.hidden = true;
+    if (coreGrid) coreGrid.innerHTML = errMsg;
+  }
+};
 
-    window.addEventListener("DOMContentLoaded", () => {
-      
+window.addEventListener("DOMContentLoaded", () => {
   loadTeamMembers();
-      
-    }
-    );
-    
-
-
+});
 </script>
 
   </body>
