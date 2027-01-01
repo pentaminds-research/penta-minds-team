@@ -1007,7 +1007,7 @@ const loadTeamMembers = async () => {
     const nonAssoc   = members.filter((m) => !Boolean(m.is_associate));
     const core       = nonAssoc.filter((m) => {
       const normalizedType = (m.team_type ?? "").trim();
-      return normalizedType === "" || normalizedType === "team" || normalizedType === "core";
+      return normalizedType === "" || normalizedType === "team";
     });
 
     coreGrid.innerHTML = "";
